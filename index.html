@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving sale</title>
+<meta name="claude:search" content="A moving sale listing page with a photo and price tag for each item for sale: a chenille sofa, a 55-inch TV with stand, a cordless vacuum, a gaming chair, a desk, barstools, a floor lamp, a bookcase, a mirror and a whiteboard. Visitors scroll the cards, swipe through photos and watch a short TV clip. It looks like a bold yard-sale price-tag board in orange and yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: upbeat neighbor-to-neighbor, quick to scan on a phone in the elevator
+IDEA: a yard-sale price-tag board — every item wears a punched orange tag
+PICTURE: the real photos, big, each card a tagged item
+COLOUR and TYPE: warm white ground, deep ink, orange tags, yellow highlight; Archivo 900 for prices
+LAYOUT: one column on phones, grid on wider screens, sticky contact bar at the bottom
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#fffaf2,#16120d);--card:light-dark(#ffffff,#221c15);--ink:light-dark(#1d1a16,#f6efe4);
+  --soft:light-dark(#6b6257,#b8ab99);--line:light-dark(#eadfcd,#3a3026);
+  --orange:#ff5a1f;--yellow:#ffcc29;--deep:light-dark(#1d1a16,#0c0a07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+a{color:inherit}
+header{background:var(--orange);color:#fff;padding:clamp(28px,6vw,56px) max(5vw,16px) clamp(34px,6vw,60px);
+  clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+header .wrap,main,.deal{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(44px,11vw,88px);line-height:.95;font-weight:900;font-style:italic;margin:0;text-wrap:balance}
+h1 span{color:var(--yellow);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+header p{margin:12px 0 0;font-size:17px;max-width:36em;opacity:.95}
+.chip{display:inline-block;background:var(--yellow);color:#1d1a16;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.deal{margin-top:-8px;padding:0 max(5vw,16px)}
+.deal div{background:var(--yellow);color:#1d1a16;border-radius:12px;padding:12px 16px;font-weight:700;text-align:center;transform:rotate(-.6deg)}
+main{padding:24px max(5vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line)}
+.item.feat{grid-column:1/-1}
+.media{position:relative;background:#000}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;width:100%;object-fit:cover;display:block;background:#000}
+.feat .strip>*{aspect-ratio:16/9}
+.tall .strip>*{object-fit:contain}
+@media(min-width:800px){.feat .strip>*{flex-basis:50%}}
+.nav{position:absolute;inset:auto 10px 10px auto;display:flex;gap:6px}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1d1a16;font:700 20px/1 Archivo,sans-serif;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.count{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 9px;border-radius:999px}
+.tag{position:absolute;top:12px;right:-2px;background:var(--orange);color:#fff;font:900 26px/1 Archivo,sans-serif;
+  padding:9px 16px 9px 28px;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tag::before{content:"";position:absolute;left:13px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff}
+.feat .tag{font-size:34px}
+.body{padding:14px 16px 18px}
+.label{display:inline-block;background:var(--deep);color:var(--yellow);font-size:13px;font-weight:700;padding:2px 9px;border-radius:5px;margin-bottom:6px}
+h2{font-size:21px;line-height:1.2;margin:0;font-weight:900}
+.feat h2{font-size:clamp(22px,3.4vw,32px)}
+.body p{margin:6px 0 0;color:var(--soft)}
+.body ul{margin:8px 0 0;padding-left:18px}
+.note{font-size:14px;margin-top:8px!important;color:var(--orange)!important;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--deep);color:#fff;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;z-index:5}
+.bar .num{font:900 22px/1.1 Archivo,sans-serif;white-space:nowrap}
+.bar small{display:block;color:#cfc4b4;font-size:13px}
+.bar .btns{display:flex;gap:8px}
+.bar a.b{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--orange);color:#fff}
+.bar a.b.alt{background:var(--yellow);color:#1d1a16}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 24px}
+@media(prefers-reduced-motion:no-preference){.item{transition:transform .2s}.item:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="chip">Everything must go</span>
+  <h1>Moving <span>Sale!</span></h1>
+  <p>Great condition, priced to sell, and pick up is right here in the building. Swipe the photos, then text me to claim something.</p>
+</div></header>
+<div class="deal"><div>Grabbing more than one? Ask about a bundle deal!</div></div>
+
+<main id="items"></main>
+<footer>First come, first served · Cash / Venmo / Zelle</footer>
+
+<div class="bar">
+  <div><span class="num">(984) 261-5478</span><small>Text or call to claim an item</small></div>
+  <div class="btns"><a class="b" href="sms:9842615478">Text</a><a class="b alt" href="tel:9842615478">Call</a></div>
+</div>
+
+<script>
+{
+const items=[
+  {id:'couch',feat:true,name:'DOPEDIO 88.58″ Chenille Loveseat Sofa',price:250,media:['couch1.jpg','couch2.jpg'],
+   desc:'Light cream chenille, deep seats with removable back cushions. The two matching throw pillows come with it.'},
+  {id:'tv',name:'55″ Amazon Fire TV + stand',price:300,media:['tv.mp4','tv.jpg'],
+   desc:'Smart TV with Fire TV built in, on a wood-leg tripod easel stand. The clip shows it powered on and working.'},
+  {id:'dyson',name:'Dyson V12 Detect Slim',price:300,media:['dyson.jpg'],
+   desc:'Cordless stick vacuum with the floor head and wall dock shown.'},
+  {id:'chair',name:'Secretlab Omega Gaming Chair',price:200,media:['chair.jpg'],tall:true,
+   desc:'Black and navy with copper stitching, adjustable armrests, reclining back and rolling base. Comes with the Secretlab memory-foam head pillow.'},
+  {id:'desk',name:'Desk',price:200,media:['desk.jpg'],
+   desc:'Large rustic wood-look desk on black X-frame steel legs. Fits two monitors with room to spare.',note:'Desk only. Monitors, PC and accessories are not included.'},
+  {id:'stools',name:'3 Barstools',price:200,media:['stools.jpg'],desc:'Set of three barstools, sold together.'},
+  {id:'lamp',name:'Floor Lamp',price:70,media:['lamp.jpg'],desc:'Wood and brass stem with a linen drum shade and a heavy brass base.'},
+  {id:'whiteboard',name:'XL Whiteboard',price:50,media:['whiteboard.jpg'],desc:'Extra large whiteboard on a tall white stand. The board pivots so you can tilt it, and a full-width marker tray runs along the bottom.'},
+  {id:'bookcase',name:'Bookcase',price:30,media:['bookcase.jpg'],desc:'Tall black six-tier metal and wood shelf.',note:'Shelf only. Contents are not included.'},
+  {id:'mirror',name:'Full-Body Mirror',price:20,media:['mirror.jpg'],desc:'Full-length standing mirror with a slim black frame.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=(f,alt)=>f.endsWith('.mp4')
+  ?`<video src="img/${f}" poster="img/tv.jpg" controls muted loop playsinline preload="metadata" aria-label="${esc(alt)} video"></video>`
+  :`<img src="img/${f}" alt="${esc(alt)}" loading="lazy">`;
+document.getElementById('items').innerHTML=items.map(it=>`
+  <article class="item${it.feat?' feat':''}${it.tall?' tall':''}" id="${it.id}">
+    <div class="media">
+      <div class="strip">${it.media.map(f=>m(f,it.name)).join('')}</div>
+      <div class="tag">$${it.price}</div>
+      ${it.media.length>1?`<span class="count">${it.media.length} photos · swipe</span><div class="nav"><button aria-label="Previous photo" data-d="-1">‹</button><button aria-label="Next photo" data-d="1">›</button></div>`:''}
+    </div>
+    <div class="body">
+      ${it.feat?'<span class="label">★ Featured</span>':''}
+      <h2>${esc(it.name)}</h2>
+      <p>${esc(it.desc)}</p>
+      ${it.note?`<p class="note">${esc(it.note)}</p>`:''}
+    </div>
+  </article>`).join('');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.nav button'); if(!b) return;
+  const s=b.closest('.media').querySelector('.strip');
+  s.scrollBy({left:s.clientWidth*Number(b.dataset.d),behavior:'smooth'});
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
+  const s=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.media');
+  if(s) s.querySelector('.strip').scrollBy({left:s.clientWidth*(e.key==='ArrowRight'?1:-1),behavior:'smooth'});
+});
+}
+</script>
+</body>
+</html>

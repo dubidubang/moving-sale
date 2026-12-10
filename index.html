@@ -25,13 +25,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,syste
 a{color:inherit}
 header{background:var(--orange);color:#fff;padding:clamp(28px,6vw,56px) max(5vw,16px) clamp(34px,6vw,60px);
   clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
-header .wrap,main,.deal{max-width:1180px;margin:0 auto}
+header .wrap,main{max-width:1180px;margin:0 auto}
 h1{font-size:clamp(44px,11vw,88px);line-height:.95;font-weight:900;font-style:italic;margin:0;text-wrap:balance}
 h1 span{color:var(--yellow);text-shadow:0 2px 0 rgba(0,0,0,.15)}
 header p{margin:12px 0 0;font-size:17px;max-width:36em;opacity:.95}
 .chip{display:inline-block;background:var(--yellow);color:#1d1a16;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
-.deal{margin-top:-8px;padding:0 max(5vw,16px)}
-.deal div{background:var(--yellow);color:#1d1a16;border-radius:12px;padding:12px 16px;font-weight:700;text-align:center;transform:rotate(-.6deg)}
 main{padding:24px max(5vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line)}
 .item.feat{grid-column:1/-1}
@@ -74,7 +72,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 24px}
   <h1>Moving <span>Sale!</span></h1>
   <p>Great condition, priced to sell, and pick up is right here in the building. Swipe the photos, then text me to claim something.</p>
 </div></header>
-<div class="deal"><div>Grabbing more than one? Ask about a bundle deal!</div></div>
 
 <main id="items"></main>
 <footer>First come, first served · Cash / Venmo / Zelle</footer>
